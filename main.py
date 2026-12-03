@@ -30,9 +30,9 @@ from aiogram.types import (
 # Logging
 logging.basicConfig(level=logging.INFO)
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+BOT_TOKEN = os.getenv("8848999149:AAERhWgJNE32SRk1moJArYQROiKgamnzAkw")
 if not BOT_TOKEN:
-    raise RuntimeError("8848999149:AAERhWgJNE32SRk1moJArYQROiKgamnzAkw")
+    raise RuntimeError("BOT_TOKEN Environment Variable sozlanmagan!")
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher(storage=MemoryStorage())
