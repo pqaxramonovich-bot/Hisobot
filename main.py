@@ -32,7 +32,7 @@ logging.basicConfig(level=logging.INFO)
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 if not BOT_TOKEN:
-    raise RuntimeError("BOT_TOKEN Environment Variable sozlanmagan!")
+    raise RuntimeError("8848999149:AAERhWgJNE32SRk1moJArYQROiKgamnzAkw")
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher(storage=MemoryStorage())
