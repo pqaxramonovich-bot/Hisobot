@@ -4,7 +4,6 @@ import logging
 import os
 import re
 from datetime import datetime, timedelta, timezone
-
 from aiohttp import web
 from docx import Document
 from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
@@ -30,9 +29,9 @@ from aiogram.types import (
 # Logging
 logging.basicConfig(level=logging.INFO)
 
-BOT_TOKEN = os.getenv("8848999149:AAERhWgJNE32SRk1moJArYQROiKgamnzAkw")
-if not BOT_TOKEN:
-    raise RuntimeError("BOT_TOKEN Environment Variable sozlanmagan!")
+# Muhit o'zgaruvchisi (Environment Variable) yoki zaxira (default) token
+BOT_TOKEN = os.getenv("BOT_TOKEN", "8848999149:AAERhWgJNE32SRk1moJArYQROiKgamnzAkw")
+PORT = int(os.getenv("PORT", 8080))
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher(storage=MemoryStorage())
@@ -434,32 +433,27 @@ async def generate_report(message: types.Message, state: FSMContext):
     await state.clear()
 
 
-# Render va UptimeRobot uchun oddiy HTTP health-check server
+# Oddiy HTTP health-check endpoint (UptimeRobot va Render port tekshiruvi uchun)
 async def health_check(request: web.Request) -> web.Response:
-    return web.Response(text="Bot ishlayapti!", status=200)
+    return web.Response(text="Bot is running!", status=200)
 
 
-async def start_web_server():
-    port = int(os.getenv("PORT", "10000"))
-
+async def start_web_server() -> web.AppRunner:
     app = web.Application()
     app.router.add_get("/", health_check)
     app.router.add_get("/health", health_check)
 
     runner = web.AppRunner(app)
     await runner.setup()
-
-    site = web.TCPSite(runner, host="0.0.0.0", port=port)
+    site = web.TCPSite(runner, host="0.0.0.0", port=PORT)
     await site.start()
-
-    logging.info("Health-check server 0.0.0.0:%s portida ishga tushdi", port)
+    logging.info(f"HTTP server ishga tushdi: http://0.0.0.0:{PORT}")
     return runner
 
 
-# Bot va HTTP serverni bir vaqtda ishga tushirish
+# Bot va web-serverni bir vaqtda ishga tushirish
 async def main():
     runner = await start_web_server()
-
     try:
         await dp.start_polling(bot)
     finally:
